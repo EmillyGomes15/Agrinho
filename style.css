@@ -1,0 +1,131 @@
+/* Configurações Globais e Variáveis */
+:root {
+    --primary-green: #2d5a27;   /* Verde Sustentabilidade */
+    --accent-red: #e63946;      /* Cor do Tomate / Alerta */
+    --water-blue: #457b9d;      /* Cor da Irrigação */
+    --bg-light: #f8faf9;        /* Fundo suave */
+    --white: #ffffff;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(135deg, var(--primary-green), #4a7c44);
+    color: var(--white);
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 10px 0 0;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Grid do Dashboard */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Cartões de Monitoramento */
+.card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 6px solid var(--primary-green);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-green);
+    display: block;
+    margin: 10px 0;
+}
+
+.unit {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+/* Status e Ícones */
+.status-ok {
+    color: #2a9d8f;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.tomato-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Rodapé */
+footer {
+    margin-top: 3rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 600px) {
+    .value {
+        font-size: 2.2rem;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+}

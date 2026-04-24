@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte - Monitoramento de Estufa</title>
+    <style>
+        :root {
+            --primary: #2d5a27; /* Verde Agro */
+            --secondary: #e63946; /* Vermelho Tomate */
+            --bg: #f4f7f6;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card h3 { margin-top: 0; font-size: 1.1rem; color: #666; }
+        .value { font-size: 2.5rem; font-weight: bold; color: var(--primary); }
+        .unit { font-size: 1rem; color: #888; }
+
+        .status-ok { color: #2a9d8f; font-weight: bold; }
+        
+        .tomato-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍅 Agro Forte: Monitoramento de Estufa</h1>
+        <p>Equilíbrio entre Produção e Meio Ambiente</p>
+    </header>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>Temperatura Interna</h3>
+            <div class="value">24<span class="unit">°C</span></div>
+            <p class="status-ok">● Ideal</p>
+        </div>
+
+        <div class="card">
+            <h3>Umidade do Solo</h3>
+            <div class="value">65<span class="unit">%</span></div>
+            <p class="status-ok">● Solo Hidratado</p>
+        </div>
+
+        <div class="card">
+            <h3>Consumo de Água (Hoje)</h3>
+            <div class="value">120<span class="unit">L</span></div>
+            <p style="color: #457b9d;">Irritação por Gotejamento Ativa</p>
+        </div>
+
+        <div class="card" style="border-top-color: var(--secondary);">
+            <h3>Saúde dos Tomates</h3>
+            <div class="tomato-icon">🍅</div>
+            <div class="value">98<span class="unit">%</span></div>
+            <p>Qualidade de Exportação</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Projeto Futuro Sustentável © 2026 - Tecnologia a serviço da terra.</p>
+    </footer>
+
+</body>
+</html>
