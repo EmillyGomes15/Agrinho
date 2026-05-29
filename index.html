@@ -104,4 +104,256 @@
     </footer>
 
 </body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte - Ciclo de Vida do Tomate</title>
+    <style>
+        :root {
+            --primary-green: #2d5a27;
+            --tomato-red: #e63946;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --text-main: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-green), #4a7c44);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        /* Card de Evolução Visual */
+        .evolution-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-top: 6px solid var(--tomato-red);
+        }
+
+        .plant-stage-icon {
+            font-size: 6rem;
+            margin: 20px 0;
+            transition: transform 0.5s ease;
+        }
+
+        .stage-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 0;
+        }
+
+        /* Card de Métricas do Sistema */
+        .metrics-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .metric-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .metric-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* Barra de Progresso Geral */
+        .progress-box {
+            grid-column: span 2;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar-container {
+            background: #eee;
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-green), #85bb65);
+            transition: width 0.5s linear;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Ciclo Automatizado do Tomateiro</h1>
+        <p>Projeto Agro Forte: Gestão Inteligente de Recursos por Fase de Crescimento</p>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="evolution-card">
+            <h3>Fase Atual</h3>
+            <div class="plant-stage-icon" id="plant-icon">🌱</div>
+            <p class="stage-title" id="stage-name">Germinação</p>
+            <p id="stage-desc" style="color: #666; font-size: 0.9rem; margin-top: 10px;">Monitorando umidade inicial do solo.</p>
+        </div>
+
+        <div class="metrics-container">
+            <div class="metric-card">
+                <h3>Demanda Hídrica</h3>
+                <div class="metric-value" id="water-demand">Baixa</div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Nutrientes (NPK)</h3>
+                <div class="metric-value" id="nutrients-mix">Foco em Fósforo</div>
+            </div>
+
+            <div class="metric-card">
+                <h3>Tempo Estimado</h3>
+                <div class="metric-value" id="stage-days">14 Dias</div>
+            </div>
+
+            <div class="metric-card">
+                <h3>Status da Estufa</h3>
+                <div class="metric-value" style="color: #2a9d8f; font-size: 1.4rem;">✓ Otimizado</div>
+            </div>
+
+            <div class="progress-box">
+                <span style="font-weight: bold; color: #555;">Progresso Total da Safra Sustentável</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="lifecycle-progress"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Agro Forte, Futuro Sustentável © 2026 - Tecnologia a favor da produtividade equilibrada.</p>
+    </footer>
+
+    <script>
+        // Configuração das fases de crescimento do tomate
+        const fasesDoTomate = [
+            {
+                nome: "Germinação / Semente",
+                icone: "🌱",
+                desc: "Necessita de solo úmido e temperatura constante.",
+                agua: "1.2 L/dia",
+                nutrientes: "Fósforo (P) Alto",
+                dias: "10-14 dias",
+                progresso: 15
+            },
+            {
+                nome: "Crescimento Vegetativo",
+                icone: "🌿",
+                desc: "Desenvolvimento de folhas e caules fortes. Fotossíntese ativa.",
+                agua: "2.5 L/dia",
+                nutrientes: "Nitrogênio (N) Alto",
+                dias: "25-35 dias",
+                progresso: 45
+            },
+            {
+                nome: "Floração",
+                icone: "🌼",
+                desc: "Surgimento das flores. Momento crítico para polinização e manejo hídrico.",
+                agua: "3.8 L/dia",
+                nutrientes: "Potássio (K) Médio",
+                dias: "15-20 dias",
+                progresso: 75
+            },
+            {
+                nome: "Frutificação e Colheita",
+                icone: "🍅",
+                desc: "Tomates maduros! Máxima eficiência e prontos para o mercado.",
+                agua: "4.5 L/dia",
+                nutrientes: "Potássio (K) Alto",
+                dias: "20-30 dias",
+                progresso: 100
+            }
+        ];
+
+        let faseAtualIndex = 0;
+
+        function mudarFase() {
+            const fase = fasesDoTomate[faseAtualIndex];
+
+            // Atualiza os elementos visuais na tela
+            document.getElementById('plant-icon').innerText = fase.icone;
+            document.getElementById('stage-name').innerText = fase.nome;
+            document.getElementById('stage-desc').innerText = fase.desc;
+            document.getElementById('water-demand').innerText = fase.agua;
+            document.getElementById('nutrients-mix').innerText = fase.nutrientes;
+            document.getElementById('stage-days').innerText = fase.dias;
+            document.getElementById('lifecycle-progress').style.width = fase.progresso + '%';
+
+            // Avança para a próxima fase de forma cíclica
+            faseAtualIndex = (faseAtualIndex + 1) % fasesDoTomate.length;
+        }
+
+        // Executa a primeira vez imediatamente
+        mudarFase();
+
+        // Altera a fase automaticamente a cada 5 segundos para a apresentação
+        setInterval(mudarFase, 5000);
+    </script>
+</body>
 </html>

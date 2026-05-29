@@ -45,3 +45,77 @@ setInterval(atualizarDashboard, 3000);
 
 // Log de inicialização para o console
 console.log("Sistema AgroForte Ativo: Monitorando equilíbrio ambiental...");
+// Configuração das fases de crescimento do tomateiro
+const fasesDoTomate = [
+    {
+        nome: "Germinação / Semente",
+        icone: "🌱",
+        desc: "Necessita de solo úmido e temperatura constante.",
+        agua: "1.2 L/dia",
+        nutrientes: "Fósforo (P) Alto",
+        dias: "10-14 dias",
+        progresso: 15,
+        tempIdeal: 22
+    },
+    {
+        nome: "Crescimento Vegetativo",
+        icone: "🌿",
+        desc: "Desenvolvimento de folhas e caules fortes. Fotossíntese ativa.",
+        agua: "2.5 L/dia",
+        nutrientes: "Nitrogênio (N) Alto",
+        dias: "25-35 dias",
+        progresso: 45,
+        tempIdeal: 24
+    },
+    {
+        nome: "Floração",
+        icone: "🌼",
+        desc: "Surgimento das flores. Momento crítico para polinização e manejo hídrico.",
+        agua: "3.8 L/dia",
+        nutrientes: "Potássio (K) Médio",
+        dias: "15-20 dias",
+        progresso: 75,
+        tempIdeal: 25
+    },
+    {
+        nome: "Frutificação e Colheita",
+        icone: "🍅",
+        desc: "Tomates maduros! Máxima eficiência e prontos para o mercado.",
+        agua: "4.5 L/dia",
+        nutrientes: "Potássio (K) Alto",
+        dias: "20-30 dias",
+        progresso: 100,
+        tempIdeal: 23
+    }
+];
+
+let faseAtualIndex = 0;
+let aguaTotalConsumida = 0;
+
+function atualizarCiclo() {
+    const fase = fasesDoTomate[faseAtualIndex];
+
+    // 1. Atualiza os elementos estruturais da fase atual
+    document.getElementById('plant-icon').innerText = fase.icone;
+    document.getElementById('stage-name').innerText = fase.nome;
+    document.getElementById('stage-desc').innerText = fase.desc;
+    document.getElementById('water-demand').innerText = fase.agua;
+    document.getElementById('nutrients-mix').innerText = fase.nutrientes;
+    document.getElementById('stage-days').innerText = fase.dias;
+    document.getElementById('lifecycle-progress').style.width = fase.progresso + '%';
+
+    // Efeito visual de transição suave no ícone da planta
+    const plantIcon = document.getElementById('plant-icon');
+    plantIcon.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        plantIcon.style.transform = 'scale(1)';
+    }, 300);
+
+    // Avança para a próxima fase do ciclo
+    faseAtualIndex = (faseAtualIndex + 1) % fasesDoTomate.length;
+}
+
+// Simulação de micro-variações dos sensores (executada mais rápido para dar realismo)
+function simularSensoresTempoReal() {
+    if (fasesDoTomate[faseAtualIndex - 1] || fasesDoTomate[3]) {
+        // P

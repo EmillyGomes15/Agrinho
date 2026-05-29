@@ -129,3 +129,28 @@ footer {
         font-size: 1.5rem;
     }
 }
+/* Definições de Cores e Variáveis Globais */
+:root {
+    --primary-green: #2d5a27;    /* Verde da produção forte */
+    --tomato-red: #e63946;       /* Vermelho tomate */
+    --water-blue: #457b9d;       /* Azul para recursos hídricos */
+    --bg-gradient: linear-gradient(135deg, #f4f7f6 0%, #e9ecef 100%);
+    --white: #ffffff;
+    --text-main: #2b2d42;
+    --text-muted: #6c757d;
+    --radius: 14px;
+    --shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Configurações Gerais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 10
