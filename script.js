@@ -118,4 +118,68 @@ function atualizarCiclo() {
 // Simulação de micro-variações dos sensores (executada mais rápido para dar realismo)
 function simularSensoresTempoReal() {
     if (fasesDoTomate[faseAtualIndex - 1] || fasesDoTomate[3]) {
-        // P
+        // // Configuração detalhada do ciclo de vida do tomateiro sustentável
+const estágiosTomate = [
+    { nome: "Germinação", icone: "🌱", desc: "Foco no controle térmico e umidade suave para o enraizamento saudável.", tempIdeal: 22, umidIdeal: 70, progresso: 15 },
+    { nome: "Desenvolvimento", icone: "🌿", desc: "Crescimento de caules e folhas. Monitoramento severo para evitar desperdício de água.", tempIdeal: 24, umidIdeal: 65, progresso: 45 },
+    { nome: "Floração", icone: "🌼", desc: "Abertura das flores. Introdução de manejo biológico e polinização assistida.", tempIdeal: 26, umidIdeal: 60, progresso: 75 },
+    { nome: "Colheita", icone: "🍅", desc: "Frutos maduros e prontos! Alta produtividade por hectare alcançada com sucesso.", tempIdeal: 23, umidIdeal: 55, progresso: 100 }
+];
+
+let estagioAtual = 0;
+let totalAguaEconomizada = 0;
+
+// Função para fazer os sensores oscilarem realisticamente
+function simularSensores() {
+    const dadosFase = estágiosTomate[estagioAtual];
+    
+    // Pequenas variações aleatórias ao redor do ideal da fase
+    const novaTemp = dadosFase.tempIdeal + (Math.random() * 1.2 - 0.6);
+    const novaUmid = dadosFase.umidIdeal + Math.floor(Math.random() * 6 - 3);
+
+    // Atualiza os valores na interface
+    document.getElementById("temp-val").innerText = novaTemp.toFixed(1);
+    document.getElementById("umid-val").innerText = novaUmid;
+
+    // Lógica de Alerta de Temperatura (Equilíbrio Dinâmico)
+    const tempStatus = document.getElementById("temp-status");
+    if (novaTemp > 25.5) {
+        tempStatus.innerText = "● Alerta: Resfriamento Ativado";
+        tempStatus.className = "status-alert";
+    } else {
+        tempStatus.innerText = "● Dentro do Ideal";
+        tempStatus.className = "status-good";
+    }
+}
+
+// Ação Interativa: Irrigação por Gotejamento
+function acionarIrrigacao() {
+    // Simula que o sistema inteligente calculou a dose exata e economizou água comparado ao sistema tradicional
+    totalAguaEconomizada += Math.floor(Math.random() * 15 + 10);
+    document.getElementById("water-saved").innerText = totalAguaEconomizada;
+    
+    // Atualiza feedback visual temporário de umidade
+    const umidElement = document.getElementById("umid-val");
+    umidElement.innerText = parseInt(umidElement.innerText) + 5;
+    
+    // Efeito de pulso no botão
+    alert("Irrigação de Precisão Ativada! Água direcionada direto à raiz, evitando evaporação desnecessária.");
+}
+
+// Avançar o ciclo da planta manualmente ou via apresentação
+function avancarFase() {
+    estagioAtual = (estagioAtual + 1) % estágiosTomate.length;
+    const novaFase = estágiosTomate[estagioAtual];
+
+    // Atualizando o painel visual
+    document.getElementById("plant-icon").innerText = novaFase.icone;
+    document.getElementById("stage-badge").innerText = `Fase: ${novaFase.nome}`;
+    document.getElementById("stage-desc").innerText = novaFase.desc;
+    
+    // Atualizando a barra de progresso
+    document.getElementById("progress-fill").style.width = `${novaFase.progresso}%`;
+    document.getElementById("progress-percent").innerText = `${novaFase.progresso}%`;
+}
+
+// Iniciar loops de automação
+setInterval(simularSensores, 2000); // Atualiza os sensores a cada 2 segundos

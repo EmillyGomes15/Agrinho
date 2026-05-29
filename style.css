@@ -153,4 +153,121 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: var(--bg-gradient);
     color: var(--text-main);
-    min-height: 10
+    min-height: 10/* Paleta de Cores Focada no Agro Sustentável */
+:root {
+    --green-dark: #1e4620;
+    --green-medium: #2d5a27;
+    --green-light: #4caf50;
+    --tomato: #e63946;
+    --bg-app: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-dark: #2d3748;
+    --text-light: #718096;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-medium));
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+header h1 { font-size: 2rem; margin-bottom: 5px; }
+header p { font-weight: 300; opacity: 0.9; }
+
+/* Layout Grid Responsivo */
+.main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 25px;
+}
+
+/* Painel de Controle Esquerdo */
+.card-left {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border-top: 5px solid var(--tomato);
+    text-align: center;
+}
+
+.card-left h2 { font-size: 1.2rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 20px;}
+
+.plant-display {
+    background: #f8faf9;
+    padding: 20px;
+    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed var(--green-light);
+}
+
+.plant-icon { font-size: 5rem; line-height: 1; }
+
+.badge {
+    background: var(--green-medium);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#stage-desc {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 25px;
+    min-height: 50px;
+}
+
+/* Botões de Ação */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    background-color: #e2e8f0;
+    color: var(--text-dark);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover { background-color: #cbd5e1; transform: translateY(-1px); }
+
+.btn-next { background-color: var(--green-medium); color: white; }
+.btn-next:hover { background-color: var(--green-dark);

@@ -356,4 +356,81 @@
         setInterval(mudarFase, 5000);
     </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estufa Interativa - Agro Forte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍅 Estufa de Tomates Interativa</h1>
+        <p>Agro Forte, Futuro Sustentável: O Equilíbrio Perfeito</p>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="card-left">
+            <h2>Manejo Biológico</h2>
+            <div class="plant-display">
+                <div id="plant-icon" class="plant-icon">🌱</div>
+                <div id="stage-badge" class="badge">Fase: Germinação</div>
+            </div>
+            
+            <p id="stage-desc">Otimizando temperatura e umidade para o broto inicial.</p>
+            
+            <div class="action-buttons">
+                <button onclick="acionarIrrigacao()" class="btn-action">💧 Irrigação de Precisão</button>
+                <button onclick="avancarFase()" class="btn-action btn-next">➡️ Avançar Fase de Crescimento</button>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            
+            <div class="metric-card">
+                <h3>Temperatura Interna</h3>
+                <div class="metric-value"><span id="temp-val">22.5</span><span class="unit">°C</span></div>
+                <p id="temp-status" class="status-good">● Dentro do Ideal</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Umidade do Solo</h3>
+                <div class="metric-value"><span id="umid-val">68</span><span class="unit">%</span></div>
+                <p id="umid-status" class="status-good">● Solo Hidratado</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Água Economizada</h3>
+                <div class="metric-value"><span id="water-saved">0</span><span class="unit">L</span></div>
+                <p style="color: #457b9d;">Manejo via Gotejamento</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Biodiversidade / Pragas</h3>
+                <div class="metric-value"><span id="eco-val">100</span><span class="unit">%</span></div>
+                <p style="color: #2d5a27;">Equilíbrio Biológico Ativo</p>
+            </div>
+
+            <div class="progress-box">
+                <div class="progress-text">
+                    <span>Progresso Geral da Safra</span>
+                    <span id="progress-percent">15%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Agro Forte, Mundo Sustentável © 2026 - Tecnologia e Natureza em Harmonia.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
