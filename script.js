@@ -1,185 +1,250 @@
-// Dados simulados para representar sensores IoT na estufa
-const sensores = {
-    temperatura: { atual: 24, min: 18, max: 28 },
-    umidade: { atual: 65, ideal: 70 },
-    aguaConsumida: 120,
-    saude: 98
-};
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte - Gestão Inteligente de Estufa</title>
+    <style>
+        /* --- ESTILIZAÇÃO (CSS) --- */
+        :root {
+            --primary: #2d5a27;       /* Verde Agro Sustentável */
+            --accent: #e63946;        /* Vermelho Tomate / Alerta */
+            --water: #457b9d;         /* Azul Irrigação */
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #2b2d42;
+            --text-light: #6c757d;
+        }
 
-// Função para atualizar os dados na tela
-function atualizarDashboard() {
-    // 1. Simular variação de temperatura (-1°C a +1°C)
-    sensores.temperatura.atual += (Math.random() * 2 - 1);
-    
-    // 2. Simular variação de umidade
-    sensores.umidade.atual += (Math.random() * 4 - 2);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
 
-    // 3. Simular consumo de água (acumulativo)
-    sensores.aguaConsumida += Math.random() * 0.5;
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-    // Atualizar o DOM (HTML) com os novos valores
-    document.querySelector('.card:nth-child(1) .value').innerHTML = 
-        `${sensores.temperatura.atual.toFixed(1)}<span class="unit">°C</span>`;
+        header {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), #3a7533);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(45, 90, 39, 0.2);
+            margin-bottom: 25px;
+        }
 
-    document.querySelector('.card:nth-child(2) .value').innerHTML = 
-        `${Math.min(100, Math.max(0, sensores.umidade.atual)).toFixed(0)}<span class="unit">%</span>`;
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
 
-    document.querySelector('.card:nth-child(3) .value').innerHTML = 
-        `${sensores.aguaConsumida.toFixed(1)}<span class="unit">L</span>`;
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
 
-    // Lógica de alerta visual: Se a temperatura subir muito, muda a cor
-    const tempCard = document.querySelector('.card:nth-child(1)');
-    if (sensores.temperatura.atual > sensores.temperatura.max) {
-        tempCard.style.borderTopColor = "#e63946"; // Alerta Vermelho
-        tempCard.querySelector('p').innerText = "● Alerta: Alta Temperatura";
-        tempCard.querySelector('p').className = ""; 
-    } else {
-        tempCard.style.borderTopColor = "#2d5a27"; // Normal Verde
-        tempCard.querySelector('p').innerText = "● Ideal";
-        tempCard.querySelector('p').className = "status-ok";
-    }
-}
+        /* Container do Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
 
-// Inicia a atualização a cada 3 segundos
-setInterval(atualizarDashboard, 3000);
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
 
-// Log de inicialização para o console
-console.log("Sistema AgroForte Ativo: Monitorando equilíbrio ambiental...");
-// Configuração das fases de crescimento do tomateiro
-const fasesDoTomate = [
-    {
-        nome: "Germinação / Semente",
-        icone: "🌱",
-        desc: "Necessita de solo úmido e temperatura constante.",
-        agua: "1.2 L/dia",
-        nutrientes: "Fósforo (P) Alto",
-        dias: "10-14 dias",
-        progresso: 15,
-        tempIdeal: 22
-    },
-    {
-        nome: "Crescimento Vegetativo",
-        icone: "🌿",
-        desc: "Desenvolvimento de folhas e caules fortes. Fotossíntese ativa.",
-        agua: "2.5 L/dia",
-        nutrientes: "Nitrogênio (N) Alto",
-        dias: "25-35 dias",
-        progresso: 45,
-        tempIdeal: 24
-    },
-    {
-        nome: "Floração",
-        icone: "🌼",
-        desc: "Surgimento das flores. Momento crítico para polinização e manejo hídrico.",
-        agua: "3.8 L/dia",
-        nutrientes: "Potássio (K) Médio",
-        dias: "15-20 dias",
-        progresso: 75,
-        tempIdeal: 25
-    },
-    {
-        nome: "Frutificação e Colheita",
-        icone: "🍅",
-        desc: "Tomates maduros! Máxima eficiência e prontos para o mercado.",
-        agua: "4.5 L/dia",
-        nutrientes: "Potássio (K) Alto",
-        dias: "20-30 dias",
-        progresso: 100,
-        tempIdeal: 23
-    }
-];
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
 
-let faseAtualIndex = 0;
-let aguaTotalConsumida = 0;
+        .card h3 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
 
-function atualizarCiclo() {
-    const fase = fasesDoTomate[faseAtualIndex];
+        .value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 10px 0;
+        }
 
-    // 1. Atualiza os elementos estruturais da fase atual
-    document.getElementById('plant-icon').innerText = fase.icone;
-    document.getElementById('stage-name').innerText = fase.nome;
-    document.getElementById('stage-desc').innerText = fase.desc;
-    document.getElementById('water-demand').innerText = fase.agua;
-    document.getElementById('nutrients-mix').innerText = fase.nutrientes;
-    document.getElementById('stage-days').innerText = fase.dias;
-    document.getElementById('lifecycle-progress').style.width = fase.progresso + '%';
+        .unit {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
 
-    // Efeito visual de transição suave no ícone da planta
-    const plantIcon = document.getElementById('plant-icon');
-    plantIcon.style.transform = 'scale(1.2)';
-    setTimeout(() => {
-        plantIcon.style.transform = 'scale(1)';
-    }, 300);
+        /* Etiquetas de Status */
+        .status {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f0f0f0;
+            display: inline-block;
+            margin: 0 auto;
+        }
 
-    // Avança para a próxima fase do ciclo
-    faseAtualIndex = (faseAtualIndex + 1) % fasesDoTomate.length;
-}
+        .status-ok { color: #2a9d8f; background: #e8f5e9; }
+        .status-alert { color: var(--accent); background: #ffebee; }
+        .status-action { color: var(--water); background: #e3f2fd; }
 
-// Simulação de micro-variações dos sensores (executada mais rápido para dar realismo)
-function simularSensoresTempoReal() {
-    if (fasesDoTomate[faseAtualIndex - 1] || fasesDoTomate[3]) {
-        // // Configuração detalhada do ciclo de vida do tomateiro sustentável
-const estágiosTomate = [
-    { nome: "Germinação", icone: "🌱", desc: "Foco no controle térmico e umidade suave para o enraizamento saudável.", tempIdeal: 22, umidIdeal: 70, progresso: 15 },
-    { nome: "Desenvolvimento", icone: "🌿", desc: "Crescimento de caules e folhas. Monitoramento severo para evitar desperdício de água.", tempIdeal: 24, umidIdeal: 65, progresso: 45 },
-    { nome: "Floração", icone: "🌼", desc: "Abertura das flores. Introdução de manejo biológico e polinização assistida.", tempIdeal: 26, umidIdeal: 60, progresso: 75 },
-    { nome: "Colheita", icone: "🍅", desc: "Frutos maduros e prontos! Alta produtividade por hectare alcançada com sucesso.", tempIdeal: 23, umidIdeal: 55, progresso: 100 }
-];
+        .tomato-icon {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            display: block;
+        }
 
-let estagioAtual = 0;
-let totalAguaEconomizada = 0;
+        footer {
+            margin-top: auto;
+            padding: 30px 0 10px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
 
-// Função para fazer os sensores oscilarem realisticamente
-function simularSensores() {
-    const dadosFase = estágiosTomate[estagioAtual];
-    
-    // Pequenas variações aleatórias ao redor do ideal da fase
-    const novaTemp = dadosFase.tempIdeal + (Math.random() * 1.2 - 0.6);
-    const novaUmid = dadosFase.umidIdeal + Math.floor(Math.random() * 6 - 3);
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .value { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
 
-    // Atualiza os valores na interface
-    document.getElementById("temp-val").innerText = novaTemp.toFixed(1);
-    document.getElementById("umid-val").innerText = novaUmid;
+    <header>
+        <h1>🍅 AgroForte: Automação de Estufas</h1>
+        <p>Projeto Futuro Sustentável — Equilíbrio entre Produção e Meio Ambiente</p>
+    </header>
 
-    // Lógica de Alerta de Temperatura (Equilíbrio Dinâmico)
-    const tempStatus = document.getElementById("temp-status");
-    if (novaTemp > 25.5) {
-        tempStatus.innerText = "● Alerta: Resfriamento Ativado";
-        tempStatus.className = "status-alert";
-    } else {
-        tempStatus.innerText = "● Dentro do Ideal";
-        tempStatus.className = "status-good";
-    }
-}
+    <main class="dashboard">
+        <div class="card" id="card-temp">
+            <h3>Temperatura Interna</h3>
+            <div class="value" id="temp-val">24.5<span class="unit">°C</span></div>
+            <p class="status status-ok" id="temp-status">● Clima Ideal</p>
+        </div>
 
-// Ação Interativa: Irrigação por Gotejamento
-function acionarIrrigacao() {
-    // Simula que o sistema inteligente calculou a dose exata e economizou água comparado ao sistema tradicional
-    totalAguaEconomizada += Math.floor(Math.random() * 15 + 10);
-    document.getElementById("water-saved").innerText = totalAguaEconomizada;
-    
-    // Atualiza feedback visual temporário de umidade
-    const umidElement = document.getElementById("umid-val");
-    umidElement.innerText = parseInt(umidElement.innerText) + 5;
-    
-    // Efeito de pulso no botão
-    alert("Irrigação de Precisão Ativada! Água direcionada direto à raiz, evitando evaporação desnecessária.");
-}
+        <div class="card" id="card-umidade">
+            <h3>Umidade do Solo</h3>
+            <div class="value" id="umidade-val">68<span class="unit">%</span></div>
+            <p class="status status-ok" id="umidade-status">● Umidade Ideal</p>
+        </div>
 
-// Avançar o ciclo da planta manualmente ou via apresentação
-function avancarFase() {
-    estagioAtual = (estagioAtual + 1) % estágiosTomate.length;
-    const novaFase = estágiosTomate[estagioAtual];
+        <div class="card" style="border-top-color: var(--water);">
+            <h3>Consumo de Água (Hoje)</h3>
+            <div class="value" id="agua-val">120.0<span class="unit">L</span></div>
+            <p class="status status-action">● Gotejamento de Precisão</p>
+        </div>
 
-    // Atualizando o painel visual
-    document.getElementById("plant-icon").innerText = novaFase.icone;
-    document.getElementById("stage-badge").innerText = `Fase: ${novaFase.nome}`;
-    document.getElementById("stage-desc").innerText = novaFase.desc;
-    
-    // Atualizando a barra de progresso
-    document.getElementById("progress-fill").style.width = `${novaFase.progresso}%`;
-    document.getElementById("progress-percent").innerText = `${novaFase.progresso}%`;
-}
+        <div class="card" style="border-top-color: var(--accent);">
+            <h3>Qualidade Biológica</h3>
+            <span class="tomato-icon">🍅</span>
+            <div class="value" id="saude-val">98<span class="unit">%</span></div>
+            <p class="status status-ok">● Livre de Pragas</p>
+        </div>
+    </main>
 
-// Iniciar loops de automação
-setInterval(simularSensores, 2000); // Atualiza os sensores a cada 2 segundos
+    <footer>
+        <p><strong>Painel de Controle Eco-Eficiente</strong><br>
+        Uso de dados para redução do impacto ambiental e maximização da safra © 2026</p>
+    </footer>
+
+    <script>
+        // Estado inicial simulado da estufa
+        const estufa = {
+            temperatura: 24.5,
+            umidadeSolo: 68.0,
+            aguaConsumida: 120.0,
+            saudeCultura: 98,
+            
+            // Parâmetros técnicos de controle
+            maxTemperatura: 28.0,
+            minUmidadeSolo: 60.0
+        };
+
+        function monitorarEstufa() {
+            // 1. Simulação da variação da temperatura ambiente
+            estufa.temperatura += (Math.random() * 0.8 - 0.4);
+            document.getElementById('temp-val').innerHTML = `${estufa.temperatura.toFixed(1)}<span class="unit">°C</span>`;
+
+            // Controle dinâmico da temperatura
+            const cardTemp = document.getElementById('card-temp');
+            const statusTemp = document.getElementById('temp-status');
+            
+            if (estufa.temperatura > estufa.maxTemperatura) {
+                cardTemp.style.borderTopColor = "var(--accent)";
+                statusTemp.innerText = "● Alerta: Ventilação Ativada";
+                statusTemp.className = "status status-alert";
+                estufa.temperatura -= 0.6; // Simula o efeito de resfriamento
+            } else {
+                cardTemp.style.borderTopColor = "var(--primary)";
+                statusTemp.innerText = "● Clima Sob Controle";
+                statusTemp.className = "status status-ok";
+            }
+
+            // 2. Simulação da perda natural de umidade do solo
+            estufa.umidadeSolo -= (Math.random() * 0.4);
+            
+            // Controle dinâmico de irrigação inteligente
+            const cardUmidade = document.getElementById('card-umidade');
+            const statusUmidade = document.getElementById('umidade-status');
+            
+            if (estufa.umidadeSolo < estufa.minUmidadeSolo) {
+                cardUmidade.style.borderTopColor = "var(--water)";
+                statusUmidade.innerText = "● Gotejamento Ativado";
+                statusUmidade.className = "status status-action";
+                
+                estufa.umidadeSolo += 6.0;     // Restaura a umidade do solo
+                estufa.aguaConsumida += 1.5;   // Incrementa o uso medido de recursos hídricos
+            } else {
+                cardUmidade.style.borderTopColor = "var(--primary)";
+                statusUmidade.innerText = "● Solo Equilibrado";
+                statusUmidade.className = "status status-ok";
+            }
+            
+            document.getElementById('umidade-val').innerHTML = `${estufa.umidadeSolo.toFixed(0)}<span class="unit">%</span>`;
+            document.getElementById('agua-val').innerHTML = `${estufa.aguaConsumida.toFixed(1)}<span class="unit">L</span>`;
+
+            // 3. Monitoramento da estabilidade biológica da planta
+            if (estufa.temperatura > 29 || estufa.umidadeSolo < 55) {
+                estufa.saudeCultura = Math.max(85, estufa.saudeCultura - 1);
+            } else {
+                estufa.saudeCultura = Math.min(100, estufa.saudeCultura + 1);
+            }
+            document.getElementById('saude-val').innerHTML = `${estufa.saudeCultura}<span class="unit">%</span>`;
+        }
+
+        // Executa a leitura e ajuste dos sensores a cada 2 segundos
+        setInterval(monitorarEstufa, 2000);
+    </script>
+</body>
+</html>
